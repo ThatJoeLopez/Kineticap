@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "blur-reveal",
+  "name": "Blur Reveal",
+  "description": "Each word comes into focus from a soft blur as it is spoken.",
+  "tags": ["soft", "cinematic", "word-by-word"],
+  "timing": "speech",
+  "params": { "speed": 1, "intensity": 1 },
+  "animators": [
+    {
+      "name": "focus",
+      "unit": "words",
+      "curve": { "type": "enter", "duration": 0.38, "ease": 2.5 },
+      "properties": [ { "type": "blur", "value": [28, 28] }, { "type": "tracking", "value": 12 } ]
+    },
+    {
+      "name": "fade",
+      "unit": "words",
+      "curve": { "type": "enter", "duration": 0.22, "ease": 2 },
+      "properties": [ { "type": "opacity", "value": 0 } ]
+    }
+  ]
+}

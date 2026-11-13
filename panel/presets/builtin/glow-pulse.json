@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "glow-pulse",
+  "name": "Glow Pulse",
+  "description": "The line stays up and the spoken word swells in your accent colour with a soft outline, then eases back.",
+  "tags": ["highlight", "colour", "word-by-word"],
+  "timing": "speech",
+  "params": { "speed": 1, "intensity": 1, "accent": "#7CE7FF" },
+  "animators": [
+    {
+      "name": "in",
+      "unit": "words",
+      "timing": "together",
+      "curve": { "type": "enter", "duration": 0.12, "ease": 3 },
+      "properties": [ { "type": "opacity", "value": 0 } ]
+    },
+    {
+      "name": "pulse",
+      "unit": "words",
+      "curve": { "type": "active", "ramp": 0.1 },
+      "properties": [
+        { "type": "fillColor", "value": "$accent" },
+        { "type": "strokeColor", "value": "$accent" },
+        { "type": "strokeWidth", "value": 3 },
+        { "type": "scale", "value": [110, 110] }
+      ]
+    }
+  ]
+}

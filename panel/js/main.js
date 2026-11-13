@@ -204,21 +204,8 @@
     renderTweaks();
   }
 
-  /** Show only the tweaks this preset uses. */
-  function usedParams(preset) {
-    var used = { speed: true, intensity: true, overshoot: false, accent: false };
-    for (var a = 0; a < preset.animators.length; a++) {
-      var an = preset.animators[a];
-      if (an.curve && an.curve.spring) used.overshoot = true;
-      for (var q = 0; q < an.properties.length; q++) {
-        if (an.properties[q].value === "$accent") used.accent = true;
-      }
-    }
-    return used;
-  }
-
   function renderTweaks() {
-    var used = usedParams(state.selected);
+    var used = Library.usedParams(state.selected);
     for (var i = 0; i < PARAMS.length; i++) {
       var name = PARAMS[i];
       var row = document.querySelector('.row[data-param="' + name + '"]');
@@ -252,7 +239,12 @@
       if (!l.text || !/\S/.test(l.text)) continue;
       var planned = Library.plan(preset, l, state.tweaks);
       if (planned.timingSource === "estimate") estimated++;
-      out.push({ index: l.index, grouping: planned.grouping, animators: planned.animators });
+      out.push({
+        index: l.index,
+        grouping: planned.grouping,
+        needsStroke: planned.needsStroke,
+        animators: planned.animators
+      });
     }
     return { layers: out, estimated: estimated };
   }

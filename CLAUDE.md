@@ -32,3 +32,7 @@ After Effects CEP panel that animates text layers word by word from presets.
 The Expression Selector match names (`ADBE Text Expressible Selector`,
 `ADBE Text Expressible Amount`, `ADBE Text Range Type2`) and Anchor Point
 Grouping are looked up with display-name fallbacks. Test these first.
+
+Stroke styles (Highlight Box, Glow Pulse) turn stroke on in the layer's
+Source Text at width 0, behind the fill, so the animator's stroke shows.
+Confirm the animator's Stroke Width draws on top of that in AE.

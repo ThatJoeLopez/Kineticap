@@ -124,3 +124,34 @@ test("slug always makes a valid id", () => {
   assert.match(L.slug("!!!"), /^[a-z0-9][a-z0-9-]*$/);
   assert.ok(L.slug("x".repeat(80)).length <= 48);
 });
+
+test("twelve built-in styles ship", () => {
+  assert.strictEqual(builtins.length, 12);
+});
+
+test("the panel only offers tweaks that do something", () => {
+  assert.deepStrictEqual(L.usedParams(byId["typewriter"]), { speed: false, intensity: false, overshoot: false, accent: false });
+  assert.deepStrictEqual(L.usedParams(byId["clean-cut"]), { speed: false, intensity: false, overshoot: false, accent: false });
+  assert.deepStrictEqual(L.usedParams(byId["word-pop"]), { speed: true, intensity: true, overshoot: true, accent: false });
+  assert.strictEqual(L.usedParams(byId["highlight-box"]).accent, true);
+  assert.strictEqual(L.usedParams(byId["bounce-up"]).overshoot, true);
+});
+
+test("stroke styles ask the host to turn stroke on", () => {
+  assert.strictEqual(L.plan(byId["highlight-box"], layer).needsStroke, true);
+  assert.strictEqual(L.plan(byId["glow-pulse"], layer).needsStroke, true);
+  assert.strictEqual(L.plan(byId["word-pop"], layer).needsStroke, false);
+});
+
+test("speech-timed styles move later words later", () => {
+  const ctx = (expr, i, t) => X.evaluate(expr, { textIndex: i, textTotal: 4, time: t, thisLayer: { inPoint: 0, outPoint: 2 } });
+  const timed = { text: "one two three four", duration: 2, markers: [0, 0.5, 1, 1.5] };
+  for (const preset of builtins) {
+    const p = L.plan(preset, timed);
+    const spoken = preset.animators.findIndex((an) => (an.timing || preset.timing || "speech") === "speech" && an.unit === "words");
+    if (spoken < 0) continue;
+    const expr = p.animators[spoken].expression;
+    // At 0.75s word 2 has been spoken and word 4 hasn't: their amounts differ.
+    assert.notStrictEqual(ctx(expr, 2, 0.75), ctx(expr, 4, 0.75), preset.id);
+  }
+});

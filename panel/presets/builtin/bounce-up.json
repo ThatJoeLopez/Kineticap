@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "bounce-up",
+  "name": "Bounce Up",
+  "description": "Each word springs up from below its line as it is spoken and settles with a bounce.",
+  "tags": ["playful", "word-by-word"],
+  "timing": "speech",
+  "params": { "speed": 1, "intensity": 1, "overshoot": 0.3 },
+  "animators": [
+    {
+      "name": "rise",
+      "unit": "words",
+      "curve": { "type": "enter", "duration": 0.42, "spring": true, "bounces": 2 },
+      "properties": [ { "type": "position", "value": [0, 60] } ]
+    },
+    {
+      "name": "fade",
+      "unit": "words",
+      "curve": { "type": "enter", "duration": 0.08, "ease": 2 },
+      "properties": [ { "type": "opacity", "value": 0 } ]
+    }
+  ]
+}

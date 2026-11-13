@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "typewriter",
+  "name": "Typewriter",
+  "description": "Letters appear one at a time, each word typed out as it is spoken.",
+  "tags": ["minimal", "letter-by-letter"],
+  "timing": "speech",
+  "params": { "speed": 1 },
+  "animators": [
+    {
+      "name": "type",
+      "unit": "characters",
+      "curve": { "type": "cut" },
+      "properties": [ { "type": "opacity", "value": 0 } ]
+    }
+  ]
+}

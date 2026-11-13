@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "highlight-box",
+  "name": "Highlight Box",
+  "description": "The line stays up and a block of your accent colour sits behind the spoken word, with the word turning dark on it.",
+  "tags": ["highlight", "word-by-word", "colour"],
+  "timing": "speech",
+  "params": { "speed": 1, "intensity": 1, "accent": "#FFD43B" },
+  "animators": [
+    {
+      "name": "in",
+      "unit": "words",
+      "timing": "together",
+      "curve": { "type": "enter", "duration": 0.12, "ease": 3 },
+      "properties": [ { "type": "opacity", "value": 0 } ]
+    },
+    {
+      "name": "box",
+      "unit": "words",
+      "curve": { "type": "active", "ramp": 0.04 },
+      "properties": [
+        { "type": "strokeColor", "value": "$accent" },
+        { "type": "strokeWidth", "value": 22 },
+        { "type": "fillColor", "value": "#161616" },
+        { "type": "scale", "value": [106, 106] }
+      ]
+    }
+  ]
+}

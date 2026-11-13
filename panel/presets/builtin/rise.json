@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "rise",
+  "name": "Rise",
+  "description": "Each word glides up and fades in as it is spoken, and the caption fades out at its end. Calm, for interviews.",
+  "tags": ["soft", "corporate", "word-by-word"],
+  "timing": "speech",
+  "params": { "speed": 1, "intensity": 1 },
+  "animators": [
+    {
+      "name": "rise",
+      "unit": "words",
+      "curve": { "type": "enter", "duration": 0.36, "ease": 3 },
+      "properties": [ { "type": "position", "value": [0, 24] }, { "type": "opacity", "value": 0 } ]
+    },
+    {
+      "name": "out",
+      "unit": "lines",
+      "curve": { "type": "exit", "duration": 0.15 },
+      "properties": [ { "type": "opacity", "value": 0 } ]
+    }
+  ]
+}

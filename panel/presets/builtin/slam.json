@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "slam",
+  "name": "Slam",
+  "description": "Each word drops in from oversized and lands hard as it is spoken, with no bounce.",
+  "tags": ["impact", "word-by-word"],
+  "timing": "speech",
+  "params": { "speed": 1, "intensity": 1 },
+  "animators": [
+    {
+      "name": "drop",
+      "unit": "words",
+      "curve": { "type": "enter", "duration": 0.16, "ease": 4 },
+      "properties": [ { "type": "scale", "value": [260, 260] }, { "type": "blur", "value": [8, 8] } ]
+    },
+    {
+      "name": "fade",
+      "unit": "words",
+      "curve": { "type": "enter", "duration": 0.05, "ease": 1 },
+      "properties": [ { "type": "opacity", "value": 0 } ]
+    }
+  ]
+}

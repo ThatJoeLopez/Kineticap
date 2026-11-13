@@ -3,7 +3,15 @@
   "files": [
     "word-pop.json",
     "active-word.json",
+    "highlight-box.json",
     "karaoke-fill.json",
-    "flash.json"
+    "bounce-up.json",
+    "slam.json",
+    "flash.json",
+    "blur-reveal.json",
+    "rise.json",
+    "glow-pulse.json",
+    "typewriter.json",
+    "clean-cut.json"
   ]
 }

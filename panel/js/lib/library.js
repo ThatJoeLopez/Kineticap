@@ -263,7 +263,54 @@
         )
       });
     }
-    return { animators: animators, timingSource: source, grouping: grouping(preset) };
+    return {
+      animators: animators,
+      timingSource: source,
+      grouping: grouping(preset),
+      needsStroke: needsStroke(preset)
+    };
+  }
+
+  // Properties whose distance from the natural look `intensity` scales.
+  // Opacity is left out on purpose: half-visible words before they are
+  // spoken read as a mistake, not a softer style.
+  var SHAPED = { scale: true, position: true, rotation: true, blur: true,
+    tracking: true, skew: true, strokeWidth: true };
+
+  /**
+   * Which tweaks mean anything for this preset, so the panel only offers
+   * those. A Typewriter has no curve to speed up and no pose to soften.
+   */
+  function usedParams(preset) {
+    var used = { speed: preset.timing === "cascade", intensity: false, overshoot: false, accent: false };
+    for (var a = 0; a < preset.animators.length; a++) {
+      var an = preset.animators[a];
+      var c = an.curve || {};
+      if (c.type !== "cut") used.speed = true;
+      if (c.spring) used.overshoot = true;
+      if (an.timing === "cascade") used.speed = true;
+      for (var q = 0; q < an.properties.length; q++) {
+        var prop = an.properties[q];
+        if (prop.value === "$accent") used.accent = true;
+        if (SHAPED[prop.type]) used.intensity = true;
+      }
+    }
+    return used;
+  }
+
+  /**
+   * Whether the preset animates a stroke. A text animator's stroke only
+   * shows on text that has stroke turned on, so the host turns it on (at
+   * width 0, behind the fill) before building the animators.
+   */
+  function needsStroke(preset) {
+    for (var a = 0; a < preset.animators.length; a++) {
+      var props = preset.animators[a].properties;
+      for (var q = 0; q < props.length; q++) {
+        if (props[q].type === "strokeColor" || props[q].type === "strokeWidth") return true;
+      }
+    }
+    return false;
   }
 
   /**
@@ -347,6 +394,8 @@
     validate: validate,
     resolveParams: resolveParams,
     plan: plan,
+    usedParams: usedParams,
+    needsStroke: needsStroke,
     derive: derive,
     merge: merge,
     slug: slug,

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "clean-cut",
+  "name": "Clean Cut",
+  "description": "Each word appears on the frame it is spoken. No motion, nothing to distract.",
+  "tags": ["minimal", "word-by-word"],
+  "timing": "speech",
+  "params": { "speed": 1 },
+  "animators": [
+    {
+      "name": "show",
+      "unit": "words",
+      "curve": { "type": "cut" },
+      "properties": [ { "type": "opacity", "value": 0 } ]
+    }
+  ]
+}

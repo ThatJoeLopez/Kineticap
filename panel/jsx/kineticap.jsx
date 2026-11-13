@@ -200,6 +200,24 @@ function kineticapSetGrouping(layer, unit) {
     } catch (e) {}
 }
 
+/**
+ * A text animator's stroke only draws on text that has stroke turned on.
+ * Turn it on at width 0, behind the fill, so the text looks the same until
+ * the animator adds a stroke. Text that already has a stroke is left alone.
+ */
+function kineticapPrepareStroke(layer) {
+    try {
+        var source = layer.property("Source Text");
+        var doc = source.value;
+        if (doc.applyStroke) return;
+        doc.applyStroke = true;
+        doc.strokeColor = [0, 0, 0];
+        doc.strokeWidth = 0;
+        doc.strokeOverFill = false;
+        source.setValue(doc);
+    } catch (e) {}
+}
+
 function kineticapDescribe(layer) {
     var text = "";
     try { text = layer.property("Source Text").value.text; } catch (e) {}
@@ -279,6 +297,7 @@ function kineticapApply(payloadJson) {
             if (!layer || !kineticapIsText(layer)) { skipped++; continue; }
             kineticapRemoveAnimators(layer);
             kineticapSetGrouping(layer, entry.grouping);
+            if (entry.needsStroke) kineticapPrepareStroke(layer);
             for (var a = 0; a < entry.animators.length; a++) {
                 kineticapAddAnimator(layer, entry.animators[a]);
             }

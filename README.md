@@ -4,12 +4,12 @@ Animated caption styles for After Effects. Pick a style, and Kineticap animates
 any text layer word by word: captions you typed, captions from Capset, or a
 whole SRT or VTT file you import.
 
-**Status:** early build. The engine and four styles are written and
+**Status:** early build. The engine and all twelve styles are written and
 unit-tested; nothing has been run inside After Effects yet.
 
 ## What it does
 
-- **Styles:** Word Pop, Active Word, Karaoke Fill and Flash today. Eight more are planned.
+- **Styles:** Word Pop, Active Word, Highlight Box, Karaoke Fill, Bounce Up, Slam, Flash, Blur Reveal, Rise, Glow Pulse, Typewriter and Clean Cut.
 - **Any text:** animate selected text layers, every caption in the comp, or import a subtitle file and animate it in one step.
 - **Tweak and save:** speed, intensity, bounce and accent colour. Save a tweaked style as your own, export it to share, import someone else's.
 - **Speech timing:** one layer marker per word gives exact sync. Without markers, word timing is estimated from the caption's length.
