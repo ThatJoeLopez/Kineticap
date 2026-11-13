@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "karaoke-fill",
+  "name": "Karaoke Fill",
+  "description": "The line is up from the start, and each word fills with your accent colour as it is spoken.",
+  "tags": ["karaoke", "colour"],
+  "timing": "speech",
+  "params": { "speed": 1, "accent": "#6BFF70" },
+  "animators": [
+    {
+      "name": "in",
+      "unit": "words",
+      "timing": "together",
+      "curve": { "type": "enter", "duration": 0.1, "ease": 2 },
+      "properties": [ { "type": "opacity", "value": 0 } ]
+    },
+    {
+      "name": "fill",
+      "unit": "words",
+      "curve": { "type": "after", "ramp": 0.06 },
+      "properties": [ { "type": "fillColor", "value": "$accent" } ]
+    }
+  ]
+}

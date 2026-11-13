@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.zxp
+*.p12
+.DS_Store
+Thumbs.db
+# Task notes and scratch never belong in the repo.
+.task-notes/

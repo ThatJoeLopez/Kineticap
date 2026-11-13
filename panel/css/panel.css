@@ -1,0 +1,124 @@
+/* Dark, sitting inside After Effects' own UI. One saturated colour, the
+   accent, so it always means "the thing to press or the thing that changed". */
+:root {
+  --bg: #1d1d1d;
+  --bg-input: #151515;
+  --bg-hover: #262626;
+  --border: #343434;
+  --border-strong: #4a4a4a;
+  --text: #ecebe8;
+  --text-dim: #9b9893;
+  --accent: #ffd43b;
+  --accent-ink: #1d1d1d;
+  --accent-wash: rgba(255, 212, 59, .12);
+  --ok: #6cc286;
+  --err: #e2564c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 12px 14px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 12px/1.45 "Segoe UI", -apple-system, system-ui, sans-serif;
+  user-select: none;
+}
+
+header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+h2 {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+section { border-top: 1px solid var(--border); padding: 14px 2px; }
+
+.dim { color: var(--text-dim); }
+.small { font-size: 11px; margin: 10px 0 0; }
+
+.presets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 6px;
+}
+.presets li {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 9px;
+  cursor: pointer;
+  min-height: 42px;
+}
+.presets li:hover { background: var(--bg-hover); }
+.presets li[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+.presets .name { font-weight: 600; display: block; }
+.presets .tag { font-size: 10px; color: var(--text-dim); }
+
+#preset-description { margin: 10px 0 0; min-height: 1.45em; }
+
+.row {
+  display: grid;
+  grid-template-columns: 70px 1fr 42px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.row[hidden] { display: none; }
+.row output { text-align: right; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+input[type="color"] {
+  width: 44px; height: 22px; padding: 0;
+  border: 1px solid var(--border-strong); background: none; border-radius: 4px;
+}
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 5px 7px;
+  font: inherit;
+}
+
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.buttons.stack { flex-direction: column; }
+.save-row { display: flex; gap: 6px; margin-top: 8px; }
+.save-row[hidden] { display: none; }
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: #2b2b2b;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+button:hover { background: #333; }
+button:disabled { opacity: .45; cursor: default; }
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+button.primary:hover { filter: brightness(1.06); }
+button.quiet { background: none; }
+button.danger { color: var(--err); }
+button[hidden] { display: none; }
+
+.status { margin-top: 10px; min-height: 1.45em; color: var(--text-dim); }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--err); }

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CEP manifest. After Effects' UXP panel API is still in beta, so CEP is the
+  path that ships today, as with Capset.
+
+  After Effects 2026 (26.0) and later only, the version it is tested on.
+-->
+<ExtensionManifest Version="9.0"
+                   ExtensionBundleId="design.hazrd.kineticap"
+                   ExtensionBundleVersion="0.1.0"
+                   ExtensionBundleName="Kineticap"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ExtensionList>
+    <Extension Id="design.hazrd.kineticap.panel" Version="0.1.0"/>
+  </ExtensionList>
+
+  <ExecutionEnvironment>
+    <HostList>
+      <Host Name="AEFT" Version="[26.0,99.9]"/>
+    </HostList>
+    <LocaleList>
+      <Locale Code="All"/>
+    </LocaleList>
+    <RequiredRuntimeList>
+      <RequiredRuntime Name="CSXS" Version="9.0"/>
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+
+  <DispatchInfoList>
+    <Extension Id="design.hazrd.kineticap.panel">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./index.html</MainPath>
+          <ScriptPath>./jsx/kineticap.jsx</ScriptPath>
+          <CEFCommandLine>
+            <Parameter>--allow-file-access-from-files</Parameter>
+            <Parameter>--allow-file-access</Parameter>
+          </CEFCommandLine>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+        </Lifecycle>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>Kineticap</Menu>
+          <Geometry>
+            <Size><Height>620</Height><Width>340</Width></Size>
+            <MinSize><Height>380</Height><Width>280</Width></MinSize>
+            <MaxSize><Height>2400</Height><Width>900</Width></MaxSize>
+          </Geometry>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>

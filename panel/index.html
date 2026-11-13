@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kineticap</title>
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+  <header>
+    <h1>Kineticap</h1>
+    <span id="comp-name" class="dim"></span>
+  </header>
+
+  <section>
+    <h2>Style</h2>
+    <ul id="presets" class="presets" role="listbox" aria-label="Animation styles"></ul>
+    <p id="preset-description" class="dim"></p>
+  </section>
+
+  <section id="tweaks">
+    <h2>Tweak</h2>
+    <div class="row" data-param="speed">
+      <label for="speed">Speed</label>
+      <input id="speed" type="range" min="0.25" max="3" step="0.05">
+      <output for="speed"></output>
+    </div>
+    <div class="row" data-param="intensity">
+      <label for="intensity">Intensity</label>
+      <input id="intensity" type="range" min="0" max="1.5" step="0.05">
+      <output for="intensity"></output>
+    </div>
+    <div class="row" data-param="overshoot">
+      <label for="overshoot">Bounce</label>
+      <input id="overshoot" type="range" min="0" max="0.6" step="0.02">
+      <output for="overshoot"></output>
+    </div>
+    <div class="row" data-param="accent">
+      <label for="accent">Accent</label>
+      <input id="accent" type="color">
+      <output for="accent"></output>
+    </div>
+    <div class="buttons">
+      <button id="reset" class="quiet" type="button">Reset</button>
+      <button id="save-open" class="quiet" type="button">Save as my style</button>
+    </div>
+    <div id="save-row" class="save-row" hidden>
+      <input id="save-name" type="text" maxlength="48" placeholder="Name your style">
+      <button id="save" type="button">Save</button>
+      <button id="save-cancel" class="quiet" type="button">Cancel</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Apply</h2>
+    <div class="buttons stack">
+      <button id="apply-selected" class="primary" type="button">Animate selected text</button>
+      <button id="apply-all" type="button">Animate all captions</button>
+      <button id="import" type="button">Import subtitles (SRT or VTT)…</button>
+      <button id="remove" class="quiet" type="button">Remove animation from selected</button>
+    </div>
+    <p class="dim small">Word timing comes from layer markers when there is one per word, and is estimated from the caption's length otherwise.</p>
+  </section>
+
+  <section>
+    <h2>My styles</h2>
+    <div class="buttons">
+      <button id="export" class="quiet" type="button">Export selected style…</button>
+      <button id="import-style" class="quiet" type="button">Import a style…</button>
+      <button id="delete-style" class="quiet danger" type="button" hidden>Delete selected style</button>
+    </div>
+  </section>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <script src="js/vendor/CSInterface.js"></script>
+  <script src="js/lib/timing.js"></script>
+  <script src="js/lib/expression.js"></script>
+  <script src="js/lib/library.js"></script>
+  <script src="js/lib/srt.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

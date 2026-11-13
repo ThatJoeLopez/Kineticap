@@ -1,0 +1,9 @@
+{
+  "comment": "Built-in presets, in the order the panel lists them. Adding a preset is a new JSON file in this folder plus its file name here.",
+  "files": [
+    "word-pop.json",
+    "active-word.json",
+    "karaoke-fill.json",
+    "flash.json"
+  ]
+}

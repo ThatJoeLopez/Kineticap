@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "word-pop",
+  "name": "Word Pop",
+  "description": "Each word pops in on a spring as it is spoken. The short-form default.",
+  "tags": ["word-by-word", "tiktok", "reels"],
+  "timing": "speech",
+  "params": { "speed": 1, "intensity": 1, "overshoot": 0.2 },
+  "animators": [
+    {
+      "name": "pop",
+      "unit": "words",
+      "curve": { "type": "enter", "duration": 0.3, "spring": true, "bounces": 2 },
+      "properties": [ { "type": "scale", "value": [25, 25] } ]
+    },
+    {
+      "name": "fade",
+      "unit": "words",
+      "curve": { "type": "enter", "duration": 0.07, "ease": 2 },
+      "properties": [ { "type": "opacity", "value": 0 } ]
+    }
+  ]
+}

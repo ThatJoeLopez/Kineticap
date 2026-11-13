@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "active-word",
+  "name": "Active Word",
+  "description": "The whole line stays up and the spoken word lights up in your accent colour and grows.",
+  "tags": ["highlight", "word-by-word", "colour"],
+  "timing": "speech",
+  "params": { "speed": 1, "intensity": 1, "accent": "#FFD43B" },
+  "animators": [
+    {
+      "name": "in",
+      "unit": "words",
+      "timing": "together",
+      "curve": { "type": "enter", "duration": 0.12, "ease": 3 },
+      "properties": [ { "type": "opacity", "value": 0 }, { "type": "scale", "value": [88, 88] } ]
+    },
+    {
+      "name": "highlight",
+      "unit": "words",
+      "curve": { "type": "active", "ramp": 0.05 },
+      "properties": [ { "type": "fillColor", "value": "$accent" }, { "type": "scale", "value": [115, 115] } ]
+    }
+  ]
+}

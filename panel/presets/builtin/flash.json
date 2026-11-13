@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "flash",
+  "name": "Flash",
+  "description": "The whole caption slams in at once, oversized, and snaps to size. Best on one to three words.",
+  "tags": ["impact", "short-captions"],
+  "timing": "together",
+  "params": { "speed": 1, "intensity": 1, "overshoot": 0.25 },
+  "animators": [
+    {
+      "name": "slam",
+      "unit": "lines",
+      "curve": { "type": "enter", "duration": 0.32, "spring": true, "bounces": 2 },
+      "properties": [ { "type": "scale", "value": [180, 180] } ]
+    },
+    {
+      "name": "blur",
+      "unit": "lines",
+      "curve": { "type": "enter", "duration": 0.16, "ease": 2 },
+      "properties": [ { "type": "blur", "value": [14, 14] } ]
+    },
+    {
+      "name": "fade",
+      "unit": "lines",
+      "curve": { "type": "enter", "duration": 0.05, "ease": 1 },
+      "properties": [ { "type": "opacity", "value": 0 } ]
+    }
+  ]
+}

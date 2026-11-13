@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Development only: lets Chrome DevTools attach at http://localhost:8099
+     once PlayerDebugMode is on. Excluded from the signed package. -->
+<ExtensionList>
+  <Extension Id="design.hazrd.kineticap.panel">
+    <HostList>
+      <Host Name="AEFT" Port="8099"/>
+    </HostList>
+  </Extension>
+</ExtensionList>
