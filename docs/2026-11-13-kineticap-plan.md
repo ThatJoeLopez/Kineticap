@@ -18,7 +18,8 @@ This file is the short version that travels with the code.
 
 1. Engine, SRT import, tests. **Done.**
 2. Panel and the first four styles (Word Pop, Active Word, Karaoke Fill,
-   Flash). **Written; needs a first run in After Effects.**
+   Flash). **Written. A load bug (no styles, buttons dead) was fixed
+   2026-11-17; still needs a first full run in After Effects.**
 3. The other eight styles: Highlight Box, Slam, Bounce Up, Typewriter,
    Blur Reveal, Glow Pulse, Rise, Clean Cut. **Written.** Highlight Box is a
    thick accent stroke behind the word, so it hugs the letters rather than

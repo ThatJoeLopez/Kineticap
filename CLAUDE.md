@@ -2,6 +2,9 @@
 
 After Effects CEP panel that animates text layers word by word from presets.
 
+Start with `docs/2026-11-17-claude-code-handoff.md`: status, the last bug,
+how to test, and what to build next.
+
 ## Layout
 
 - `panel/js/lib/` pure logic, ES5, runs in the panel and under node:
@@ -14,6 +17,7 @@ After Effects CEP panel that animates text layers word by word from presets.
   and decides nothing.
 - `panel/js/main.js` UI and the evalScript bridge.
 - `panel/presets/builtin/*.json` styles, listed in order in `index.json`.
+- `tools/panel-sim/` jsdom harness for the panel (see the handoff doc).
 
 ## Rules
 
@@ -26,6 +30,10 @@ After Effects CEP panel that animates text layers word by word from presets.
   `library.js` and validate it there.
 - Saved user styles must never be overwritten silently; clashes get `-2`.
 - Run `cd panel && npm test` before every commit.
+- Never put a raw U+2028 or U+2029 character in a script. It ends a line in
+  JavaScript, and in main.js it once stopped the whole panel loading.
+  `tests/panel.test.js` checks for it.
+- `tools/panel-sim/` loads the panel in jsdom to catch load errors without AE.
 
 ## Not yet verified in After Effects
 

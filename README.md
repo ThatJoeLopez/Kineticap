@@ -45,6 +45,8 @@ Requires After Effects 2026 (26.0) or later.
 3. Restart After Effects and open **Window > Extensions > Kineticap**.
 4. DevTools attach at `http://localhost:8099`.
 
+See `docs/2026-11-17-claude-code-handoff.md` for status and next steps.
+
 Tests run under Node 18 or later:
 
 ```

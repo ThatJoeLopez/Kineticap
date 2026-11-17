@@ -1,0 +1,7 @@
+{
+  "name": "kineticap-panel-sim",
+  "private": true,
+  "description": "Loads the panel in jsdom with stubbed CEP calls, to catch load errors without After Effects.",
+  "scripts": { "sim": "node run.js ../../panel" },
+  "devDependencies": { "jsdom": "^24.0.0" }
+}

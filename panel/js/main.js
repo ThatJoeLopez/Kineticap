@@ -79,18 +79,26 @@
     // ExtendScript reads U+2028 and U+2029 as line ends, which would end the
     // string literal early; escape them.
     return JSON.stringify(JSON.stringify(value))
-      .replace(/ /g, "\\u2028")
-      .replace(/ /g, "\\u2029");
+      .replace(/\u2028/g, "\\u2028")
+      .replace(/\u2029/g, "\\u2029");
   }
 
   // --- files ---------------------------------------------------------------
 
+  // CSInterface strips the file:// prefix only when it recognises the OS, so
+  // strip it here too, or cep.fs gets a URL and every read fails.
+  function systemPath(kind) {
+    var p = cs.getSystemPath(kind);
+    p = p.replace(/^file:\/\/\/(?=[A-Za-z]:)/, "").replace(/^file:\/\//, "");
+    return p.replace(/\\/g, "/");
+  }
+
   function extensionPath() {
-    return cs.getSystemPath(SystemPath.EXTENSION);
+    return systemPath(SystemPath.EXTENSION);
   }
 
   function userPresetDir() {
-    return cs.getSystemPath(SystemPath.USER_DATA) + "/Kineticap/presets";
+    return systemPath(SystemPath.USER_DATA) + "/Kineticap/presets";
   }
 
   function readText(path) {
@@ -251,6 +259,7 @@
 
   function applyTo(layers) {
     var preset = state.selected;
+    if (!preset) throw new Error("No style is selected. If the list is empty, the styles failed to load; see the message above.");
     var built = buildPayload(preset, layers);
     if (!built.layers.length) return Promise.resolve({ animated: 0, estimated: 0 });
     var animated = 0;
